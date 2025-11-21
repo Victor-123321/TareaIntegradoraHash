@@ -1,5 +1,8 @@
 #include "MyLinkedList.h"
 #include <stdexcept>
+#include <vector>
+#include <string>
+#include <ostream>
 
 MyLinkedList::MyLinkedList() {
     size = 0;
@@ -22,7 +25,7 @@ void MyLinkedList::clear() {
 }
 
 // O(n) pero solo se llama dentro de una lista de colisión (pocas veces)
-bool MyLinkedList::contains(string key) const {
+bool MyLinkedList::contains(std::string key) const {
     MyNodoLL* current = head;
     while (current != nullptr) {
         if (current->key == key) return true;
@@ -33,13 +36,16 @@ bool MyLinkedList::contains(string key) const {
 
 // Si existe la key, solo agrega el dato al vector
 // Si no existe, crea nodo nuevo al final
-void MyLinkedList::insertLast(string key, string data) {
+void MyLinkedList::insertLast(std::string key, std::string data) {
     if (contains(key)) {
+        // Aquí ya no hay riesgo porque contains() ya verificó que existe
         get(key).push_back(data);
         return;
     }
 
-    vector<string> vec = {data};
+    // Si no existe, creamos nuevo nodo
+    std::vector<std::string> vec;
+    vec.push_back(data);
     MyNodoLL* nuevo = new MyNodoLL(key, vec, nullptr);
 
     if (isEmpty()) {
@@ -52,7 +58,7 @@ void MyLinkedList::insertLast(string key, string data) {
 }
 
 // Devuelve referencia para poder hacer push_back desde afuera :,v
-vector<string>& MyLinkedList::get(string key) {
+std::vector<std::string>& MyLinkedList::get(std::string key) {
     MyNodoLL* current = head;
     while (current != nullptr) {
         if (current->key == key) {
@@ -60,14 +66,14 @@ vector<string>& MyLinkedList::get(string key) {
         }
         current = current->next;
     }
-    throw runtime_error("Key no encontrada :,v");
+    throw std::runtime_error("Key no encontrada :,v");
 }
 
-ostream& operator<<(ostream& os, const MyLinkedList& ll) {
+std::ostream& operator<<(std::ostream& os, const MyLinkedList& ll) {
     MyNodoLL* current = ll.head;
     while (current != nullptr) {
         os << current->key << ": ";
-        for (const string& fecha : current->data) {
+        for (const std::string& fecha : current->data) {
             os << fecha << " ";
         }
         os << "\n";

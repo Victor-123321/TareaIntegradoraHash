@@ -28,8 +28,8 @@ int MyHashTable::getPos(std::string key) const {
     // devuelve un numerote
     // https://www.geeksforgeeks.org/cpp/stdhash-class-in-c-stl/#syntax-of-hash-class
     std::hash<std::string> hasher;
-    size_t hashCode = hasher(key);
-    return hashCode % this->sizeA;
+    std::size_t hashCode = hasher(key);
+    return static_cast<int>(hashCode % this->sizeA);
 }
 
 /* Inserta o actualiza un par key-value (ahora value es string con fecha+hora)
@@ -38,12 +38,11 @@ int MyHashTable::getPos(std::string key) const {
    Pero sin esto, puede llegar hasta O(n), no bueno */
 void MyHashTable::put(std::string key, std::string fechaHora) {
     int pos = getPos(key);
-    
     // Si ya existe la IP, solo agregamos la nueva fecha al vector
     if (tabla[pos].contains(key)) {
         tabla[pos].get(key).push_back(fechaHora);
     } else {
-        // Si no, generamos un nuevo array
+        // Si no, generamos un nuevo
         tabla[pos].insertLast(key, fechaHora);
         this->size++;
         if (this->size >= 0.75 * this->sizeA) {
@@ -54,9 +53,9 @@ void MyHashTable::put(std::string key, std::string fechaHora) {
 
 /* Busca y devuelve el vector de fechas de una clave
    Lanza excepcion si no existe :,v sad papu */
-vector<string> MyHashTable::get(std::string key) const {
+std::vector<std::string> MyHashTable::get(std::string key) const {
     int pos = getPos(key);
-    return tabla[pos].get(key);  // ya lanza excepción si no existe
+    return tabla[pos].get(key); // ya lanza excepción si no existe
 }
 
 /* Elimina una clave si existe
@@ -85,11 +84,11 @@ void MyHashTable::rehashing() {
             std::string clave = actual->key;
             // Recorremos TODAS las fechas de este nodo
             for (const std::string& fecha : actual->data) {
-                put(clave, fecha);  // reinsertamos una por una
+                put(clave, fecha); // reinsertamos una por una
             }
             actual = actual->next;
         }
-        tablaVieja[i].clear();  // limpiamos la lista vieja antes de borrarla
+        tablaVieja[i].clear(); // limpiamos la lista vieja antes de borrarla
     }
     delete[] tablaVieja;
 }
