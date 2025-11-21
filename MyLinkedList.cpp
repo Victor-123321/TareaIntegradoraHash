@@ -12,6 +12,9 @@ MyLinkedList::MyLinkedList() {
 MyLinkedList::~MyLinkedList() {
     clear();
 }
+bool MyLinkedList::isEmpty() {
+    return size == 0;
+}
 
 void MyLinkedList::clear() {
     MyNodoLL* current = head;

@@ -17,6 +17,10 @@ MyHashTable::~MyHashTable() {
     // robado descaradamente de "https://www.geeksforgeeks.org/cpp/delete-in-c/"
     delete[] this->tabla;
 }
+bool MyHashTable::contains(std::string key) const {
+    int pos = getPos(key);
+    return tabla[pos].contains(key);
+}
 
 bool MyHashTable::isEmpty() {
     return this->size == 0;
@@ -32,7 +36,7 @@ int MyHashTable::getPos(std::string key) const {
     return static_cast<int>(hashCode % this->sizeA);
 }
 
-/* Inserta o actualiza un par key-value (ahora value es string con fecha+hora)
+/* Inserta o actualiza un par
    Hace rehashing si el factor de carga supera al 0.75
    O(1) con buena dispersion y factor de carga < 0.75
    Pero sin esto, puede llegar hasta O(n), no bueno */
@@ -56,15 +60,6 @@ void MyHashTable::put(std::string key, std::string fechaHora) {
 std::vector<std::string> MyHashTable::get(std::string key) const {
     int pos = getPos(key);
     return tabla[pos].get(key); // ya lanza excepción si no existe
-}
-
-/* Elimina una clave si existe
-   la misma que get, es lo mismo, pero aqui ademas se borra */
-void MyHashTable::remove(std::string key) {
-    int pos = getPos(key);
-    if (tabla[pos].remove(key)) {
-        this->size--;
-    }
 }
 
 /* Redimensiona la tabla al doble del tamaño actual + 1 para usar numeros impares, lo cual es mejor
