@@ -16,7 +16,7 @@ int main() {
 
     std::ifstream archivo("bitacora3.txt");
     if (!archivo.is_open()) {
-        std::cout << "No se encontró el archivo :,v" << std::endl;
+        std::cout << "No se encontro el archivo :,v" << std::endl;
         return 1;
     }
 
@@ -70,7 +70,7 @@ int main() {
         std::cout << "\n¿Consultar otra IP? (1 = si, 0 = no): ";
         std::cin >> continuar;
         std::cin.clear();
-        std::cin.ignore(10000, '\n');
+        std::cin.ignore();
     }
 
     std::cout << "\nAsi nomas quedo plebada" << std::endl;
